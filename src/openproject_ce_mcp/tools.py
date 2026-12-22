@@ -6,6 +6,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
 from . import (
+    tools_basic_boards,  # noqa: F401 -- register basic board tools
     tools_misc,  # noqa: F401 -- @register_tool side effect
     tools_query,  # noqa: F401 -- @register_tool side effect
     tools_query_schema,  # noqa: F401 -- @register_tool side effect
@@ -318,7 +319,7 @@ READ_TOOLS_BY_SCOPE: dict[str, tuple[str, ...]] = {
         "list_capabilities",
     ),
     "version": ("list_versions", "get_version"),
-    "board": ("list_boards", "get_board"),
+    "board": ("list_boards", "get_board", "get_basic_board"),
     "meeting": (
         "list_meetings",
         "get_meeting",
@@ -420,7 +421,7 @@ WRITE_TOOLS_BY_SCOPE: dict[str, tuple[str, ...]] = {
     ),
     "membership": ("create_membership", "update_membership", "delete_membership"),
     "version": ("create_version", "update_version", "delete_version"),
-    "board": ("create_board", "update_board", "delete_board"),
+    "board": ("create_board", "update_board", "delete_board", "create_board_list", "set_board_card"),
     "meeting": (
         "create_meeting",
         "update_meeting",
@@ -538,6 +539,7 @@ _PROJECT_SCOPED_READ_TOOLS: frozenset[str] = frozenset(
         "list_capabilities",
         "list_versions",
         "get_version",
+        "get_basic_board",
         "list_boards",
         "get_board",
         "list_work_package_wiki_links",
@@ -576,6 +578,9 @@ ATTACHMENT_UPLOAD_TOOLS: tuple[str, ...] = ("create_work_package_attachment",)
 # The 7 "extended"-home tools below point at their additional scopes
 # ("board"/"work_package"), not at "extended" itself.
 ADDITIONAL_READ_SCOPES_BY_TOOL: dict[str, frozenset[str]] = {
+    "get_basic_board": frozenset({"project"}),
+    "create_board_list": frozenset({"board", "project"}),
+    "set_board_card": frozenset({"board", "project", "work_package"}),
     "get_my_project_access": frozenset({"membership"}),
     "get_project_work_package_context": frozenset({"work_package", "version"}),
     "delete_file_link": frozenset({"work_package"}),  # home: work_package WRITE; also work_package READ

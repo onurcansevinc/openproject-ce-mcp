@@ -470,11 +470,11 @@ def _all_core_scope_tools() -> set[str]:
 
 def test_project_scoped_and_global_read_tools_partition_the_core_scopes() -> None:
     all_core_scope_tools = _all_core_scope_tools()
-    assert len(all_core_scope_tools) == 85  # list_project_storages/get_project_storage, get_attachment_content added
+    assert len(all_core_scope_tools) == 86  # includes get_basic_board
     assert _EXPECTED_GLOBAL_READ_TOOLS <= all_core_scope_tools
     assert tools._PROJECT_SCOPED_READ_TOOLS == all_core_scope_tools - _EXPECTED_GLOBAL_READ_TOOLS
     assert tools._PROJECT_SCOPED_READ_TOOLS.isdisjoint(_EXPECTED_GLOBAL_READ_TOOLS)
-    assert len(tools._PROJECT_SCOPED_READ_TOOLS) == 71
+    assert len(tools._PROJECT_SCOPED_READ_TOOLS) == 72
 
 
 def test_project_scoped_read_tools_absent_when_read_projects_empty() -> None:

@@ -41,6 +41,9 @@ LIMIT_EXCEPTIONS = {
 FULLY_DESCRIBED_TOOLS = {
     "copy_project",
     "create_board",
+    "create_board_list",
+    "get_basic_board",
+    "set_board_card",
     "create_grid",
     "create_group",
     "create_meeting_agenda_item",

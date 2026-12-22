@@ -169,7 +169,7 @@ def test_create_grid_schema() -> None:
     tool = _tools(create_app(_make_settings()))["create_grid"]
     assert (
         tool.description
-        == "Create a dashboard grid on a page.\n\nA grid is the widget layout of My Page, a project overview or a board. The grid starts with OpenProject's\ndefault widgets for that page; other widgets are added in OpenProject. A board's saved work package\nqueries are created with create_board.\n"
+        == "Create a dashboard grid on a page.\n\nA grid is the widget layout of My Page, a project overview or a board. For a basic board use\n/projects/<identifier>/boards, row_count=1 and column_count=1. Use create_board_list to add lists.\n"
     )
     assert tool.output_schema is None
     assert tool.parameters == {

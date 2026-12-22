@@ -22,6 +22,8 @@ EXPECTED_WRITE_HINTS: dict[str, tuple[bool, bool]] = {
     "cancel_recurring_meeting_occurrence": (True, True),
     "copy_project": (False, False),
     "create_board": (False, False),
+    "create_board_list": (False, False),
+    "set_board_card": (True, True),
     "create_grid": (False, False),
     "create_group": (False, False),
     "create_meeting": (False, False),

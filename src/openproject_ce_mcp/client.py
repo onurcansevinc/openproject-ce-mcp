@@ -12,6 +12,7 @@ from .app.adapters.httpx_action_capability_api import HttpxActionCapabilityApi
 from .app.adapters.httpx_activity_api import HttpxActivityApi
 from .app.adapters.httpx_attachment_api import HttpxAttachmentApi
 from .app.adapters.httpx_backlog_bucket_api import HttpxBacklogBucketApi
+from .app.adapters.httpx_basic_board_api import HttpxBasicBoardApi
 from .app.adapters.httpx_board_api import HttpxBoardApi
 from .app.adapters.httpx_category_api import HttpxCategoryApi
 from .app.adapters.httpx_cost_api import HttpxCostApi
@@ -152,6 +153,7 @@ from .app.services.action_capability_service import ActionCapabilityService
 from .app.services.activity_service import ActivityService
 from .app.services.attachment_service import AttachmentService
 from .app.services.backlog_bucket_service import BacklogBucketService
+from .app.services.basic_board_service import BasicBoardService
 from .app.services.board_service import BoardService
 from .app.services.category_service import CategoryService
 from .app.services.cost_service import CostService
@@ -505,6 +507,14 @@ class OpenProjectClient:
         # the seam every work-package-reference-dependent domain uses.
         self._work_package_api: WorkPackageApi = HttpxWorkPackageApi(
             self._transport, base_url=settings.base_url, api_prefix=self._api_prefix
+        )
+        self.basic_board = BasicBoardService(
+            api=HttpxBasicBoardApi(self._transport),
+            projects=self._project_api,
+            grids=self._grid_api,
+            queries=self._board_api,
+            packages=self._work_package_lookup_api,
+            settings=settings,
         )
         # Constructed here so WorkPackageService can depend on it directly
         # for add_comment()'s reuse of the Activities normalizer, instead of

@@ -784,6 +784,14 @@ class BoardDetail:
 
 
 @dataclass
+class BasicBoardWriteResult(ConfirmationHeader):
+    grid_id: int
+    payload: dict[str, Any]
+    changed: bool
+    validation_errors: dict[str, str] | None = None
+
+
+@dataclass
 class BoardWriteResult(ConfirmationHeader):
     board_id: int | None
     project: str | None

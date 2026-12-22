@@ -513,6 +513,9 @@ needs credentials the MCP client does not carry.
 
 | Tool | Description |
 | --- | --- |
+| `get_basic_board` | Read the ordered list names and query IDs on a basic board by grid ID |
+| `create_board_list` | Append a public manual list to a basic board. Confirming also requires project write access. |
+| `set_board_card` | Add, move or remove one existing card without changing its work package |
 | `list_boards` | List saved OpenProject boards/queries globally or scoped to a project |
 | `get_board` | Fetch a saved OpenProject board/query by id |
 | `create_board` | Validate and then create a saved OpenProject board/query; only writes when called again with `confirm=true` |
@@ -522,6 +525,40 @@ needs credentials the MCP client does not carry.
 On `create_board` and `update_board`, `sort_by` takes criteria as `field:direction` or `field-direction`, the same
 form as `list_work_packages`; the direction defaults to `asc`. OpenProject reports an unknown field as a validation
 error in the preview.
+
+### Basic board workflow
+
+A basic board has a **grid ID** (the last number in its board URL). Each column
+has a separate **query ID**. The older `create_board` tool creates a saved
+query. Follow these steps to manage a board in the Boards UI.
+
+1. Find a board with `list_grids` or call `create_grid` with
+   `{"name":"QA","scope":"/projects/demo/boards","row_count":1,"column_count":1}`.
+2. For a grid with ID 7, call `create_board_list` with
+   `{"grid_id":7,"name":"To test"}`. Repeat with a different name for each list.
+3. Read `get_basic_board` with `{"grid_id":7}` for column names and IDs.
+   Use `execute_query` with each query ID to read the cards.
+4. Use `create_work_package` if you need a new work package. To place an
+   existing one, call `set_board_card` with
+   `{"grid_id":7,"work_package_id":8,"target_list_id":21}`.
+5. To move that card, use
+   `{"grid_id":7,"work_package_id":8,"source_list_id":21,"target_list_id":22}`.
+   To remove it from a list, supply only the source and omit the target.
+   The work package and its workflow status are preserved.
+
+Preview writes first. Send the same arguments with `confirm=true` to apply.
+Adding a column requires board and project writes and permission to create a
+public query. Card placement requires board writes and work package reads.
+Only single-row basic boards with public manual lists and same-project cards
+are supported. The server must support query order deltas via
+`PATCH /api/v3/queries/{id}/order`. Action boards are excluded.
+
+Column creation saves a query before attaching it to the grid. If the second
+step fails, check the board, then provide the returned `query_id` and the
+original name to resume. If creation times out without an ID, check saved
+queries before retrying. A move adds and verifies the target before removing
+the source. On interruption, check both lists and retry with the same IDs.
+Avoid simultaneous layout edits by other clients during these operations.
 
 ## Meetings
 

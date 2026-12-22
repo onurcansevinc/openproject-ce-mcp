@@ -176,7 +176,7 @@ is hidden.
 | `OPENPROJECT_ENABLE_WORK_PACKAGE_READ` | `list_work_packages`, `search_work_packages`, `get_work_package`, `get_work_packages`, `list_my_open_work_packages`, `get_work_package_activities`, `list_work_package_reactions`, `list_reminders`, `get_work_package_relations`, `list_work_package_attachments`, `get_attachment`, `get_attachment_content`, `list_work_package_file_links`, `list_work_package_watchers`, `list_statuses`, `get_status`, `list_priorities`, `get_priority`, `list_types`, `get_type`, `list_time_entry_activities`, `list_time_entries`, `get_time_entry`, `get_cost_entry`, `list_work_package_cost_entries`, `get_work_package_costs_by_type`, `get_cost_type`, `get_github_pull_request`, `list_work_package_github_pull_requests`, `list_work_package_gitlab_issues`, `list_work_package_gitlab_merge_requests`, `list_relations`, `list_work_package_wiki_links`, `execute_query` |
 | `OPENPROJECT_ENABLE_MEMBERSHIP_READ` | `list_project_memberships`, `get_membership`, `list_roles`, `get_current_user`, `list_actions`, `list_capabilities` |
 | `OPENPROJECT_ENABLE_VERSION_READ` | `list_versions`, `get_version` |
-| `OPENPROJECT_ENABLE_BOARD_READ` | `list_boards`, `get_board` |
+| `OPENPROJECT_ENABLE_BOARD_READ` | `list_boards`, `get_board`, `get_basic_board` |
 | `OPENPROJECT_ENABLE_MEETING_READ` | `list_meetings`, `get_meeting`, `list_meeting_agenda_items`, `list_work_package_meeting_agenda_items`, `get_meeting_agenda_item`, `list_meeting_outcomes`, `get_meeting_outcome`, `list_meeting_sections`, `get_meeting_section`, `list_recurring_meetings`, `get_recurring_meeting`, `list_recurring_meeting_occurrences` |
 | `OPENPROJECT_ENABLE_PERSONAL_READ` | `get_my_preferences`, `list_notifications` |
 | `OPENPROJECT_ENABLE_ADMIN_READ` | `list_principals`, `list_users`, `get_user`, `list_groups`, `get_group`, `list_storages`, `get_storage` |
@@ -186,7 +186,7 @@ is hidden.
 | `OPENPROJECT_ENABLE_WORK_PACKAGE_WRITE` | `create_work_package`, `create_subtask`, `update_work_package`, `bulk_create_work_packages`, `bulk_update_work_packages`, `delete_work_package`, `add_work_package_comment`, `toggle_activity_emoji_reaction`, `create_work_package_reminder`, `update_reminder`, `delete_reminder`, `create_work_package_relation`, `delete_relation`, `delete_attachment`, `set_work_package_watcher`, `create_time_entry`, `update_time_entry`, `create_time_entry_until`, `update_time_entry_until`, `delete_time_entry`, `update_relation`, `delete_file_link`, `create_work_package_wiki_link`, `delete_work_package_wiki_link`, `create_work_package_attachment` |
 | `OPENPROJECT_ENABLE_MEMBERSHIP_WRITE` | `create_membership`, `update_membership`, `delete_membership` |
 | `OPENPROJECT_ENABLE_VERSION_WRITE` | `create_version`, `update_version`, `delete_version` |
-| `OPENPROJECT_ENABLE_BOARD_WRITE` | `create_board`, `update_board`, `delete_board` |
+| `OPENPROJECT_ENABLE_BOARD_WRITE` | `create_board`, `update_board`, `delete_board`, `create_board_list`, `set_board_card` |
 | `OPENPROJECT_ENABLE_MEETING_WRITE` | `create_meeting`, `update_meeting`, `delete_meeting`, `create_meeting_agenda_item`, `update_meeting_agenda_item`, `delete_meeting_agenda_item`, `create_meeting_outcome`, `update_meeting_outcome`, `delete_meeting_outcome`, `create_meeting_section`, `update_meeting_section`, `delete_meeting_section`, `create_recurring_meeting`, `update_recurring_meeting`, `delete_recurring_meeting`, `init_recurring_meeting_occurrence`, `cancel_recurring_meeting_occurrence` |
 | `OPENPROJECT_ENABLE_PERSONAL_WRITE` | `update_my_preferences`, `mark_notifications_read` |
 | `OPENPROJECT_ENABLE_ADMIN_WRITE` | `create_user`, `update_user`, `delete_user`, `set_user_locked`, `create_group`, `update_group`, `delete_group`, `create_storage`, `update_storage`, `delete_storage` |
@@ -198,6 +198,8 @@ flag, a directory for `OPENPROJECT_ATTACHMENT_ROOT`):
 
 | Tool | Also requires |
 | --- | --- |
+| `get_basic_board`, `create_board_list` | `OPENPROJECT_ENABLE_PROJECT_READ` |
+| `set_board_card` | `OPENPROJECT_ENABLE_PROJECT_READ`, `OPENPROJECT_ENABLE_WORK_PACKAGE_READ` |
 | `get_my_project_access` | `OPENPROJECT_ENABLE_MEMBERSHIP_READ` |
 | `get_project_work_package_context` | `OPENPROJECT_ENABLE_WORK_PACKAGE_READ`, `OPENPROJECT_ENABLE_VERSION_READ` |
 | `get_query_filter`, `get_query_column`, `get_query_operator`, `get_query_sort_by`, `list_query_filter_instance_schemas`, `get_query_filter_instance_schema` | `OPENPROJECT_ENABLE_BOARD_READ` |

@@ -225,6 +225,16 @@ EXPECTED_WRITE_RESULT_FIELD_ORDER: dict[str, list[str]] = {
         "result",
         "target",
     ],
+    "BasicBoardWriteResult": [
+        "action",
+        "state",
+        "ready",
+        "message",
+        "grid_id",
+        "payload",
+        "changed",
+        "validation_errors",
+    ],
     "BoardWriteResult": [
         "action",
         "state",

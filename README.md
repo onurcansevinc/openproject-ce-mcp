@@ -1,5 +1,9 @@
 # OpenProject CE MCP
 
+> This fork adds [basic board lists and card placement](https://github.com/onurcansevinc/openproject-ce-mcp/blob/codex/board-lists-and-cards/docs/tools.md#basic-board-workflow).
+> Install this checkout with `uv sync --frozen --no-dev` and point the MCP client
+> to `.venv/bin/openproject-ce-mcp`. The upstream PyPI package is separate.
+
 <!-- mcp-name: io.github.jtauschl/openproject-ce-mcp -->
 
 [![PyPI](https://img.shields.io/pypi/v/openproject-ce-mcp.svg)](https://pypi.org/project/openproject-ce-mcp/)

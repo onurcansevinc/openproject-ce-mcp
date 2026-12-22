@@ -13,6 +13,7 @@ convention).
 
 from __future__ import annotations
 
+from _basic_board_cases import BASIC_BOARD_CASES
 from _write_contract_cases_meeting import MEETING_CASES
 from _write_contract_cases_membership_version_board_admin import MEMBERSHIP_VERSION_BOARD_ADMIN_CASES
 from _write_contract_cases_personal_attachment import PERSONAL_ATTACHMENT_CASES
@@ -29,6 +30,7 @@ __all__ = [
 ]
 
 WRITE_TOOL_CASES: dict[str, WriteToolCase] = {
+    **BASIC_BOARD_CASES,
     **PROJECT_CASES,
     **WORK_PACKAGE_CASES,
     **MEMBERSHIP_VERSION_BOARD_ADMIN_CASES,

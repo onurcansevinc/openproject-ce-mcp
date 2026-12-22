@@ -82,9 +82,8 @@ async def create_grid(
 ) -> GridWriteResult:
     """Create a dashboard grid on a page.
 
-    A grid is the widget layout of My Page, a project overview or a board. The grid starts with OpenProject's
-    default widgets for that page; other widgets are added in OpenProject. A board's saved work package
-    queries are created with create_board.
+    A grid is the widget layout of My Page, a project overview or a board. For a basic board use
+    /projects/<identifier>/boards, row_count=1 and column_count=1. Use create_board_list to add lists.
     """
     client = _client_from_context(ctx)
     safe_name = _validate_required_query(name, field_name="name", max_length=255)
